@@ -1,1 +1,60 @@
+int R1led = 7;
+int L1led = 6;
+int R2led = 5;
+int L2led = 4;
 
+int Sbtn = 3;  // Stop
+int Mbtn = 2;  // Move (all LEDs ON)
+int Rbtn = 9;   // Turn Right (left wheels drive to steer right)
+int Lbtn = 11;   // Turn Left (right wheels drive to steer left)
+
+void setup() {
+  pinMode(R1led, OUTPUT);
+  pinMode(L1led, OUTPUT);
+  pinMode(R2led, OUTPUT);
+  pinMode(L2led, OUTPUT);
+
+  // INPUT_PULLUP keeps pins HIGH when unpressed, and LOW when pressed to GND
+  pinMode(Sbtn, INPUT_PULLUP);
+  pinMode(Mbtn, INPUT_PULLUP);
+  pinMode(Rbtn, INPUT_PULLUP);
+  pinMode(Lbtn, INPUT_PULLUP);
+
+  // Start with all LEDs OFF (stopped)
+  digitalWrite(R1led, LOW);
+  digitalWrite(L1led, LOW);
+  digitalWrite(R2led, LOW);
+  digitalWrite(L2led, LOW);
+}
+
+void loop() {
+  if (digitalRead(Sbtn) == LOW) {
+    // Stop: all LEDs OFF
+    digitalWrite(R1led, LOW);
+    digitalWrite(L1led, LOW);
+    digitalWrite(R2led, LOW);
+    digitalWrite(L2led, LOW);
+  }
+  else if (digitalRead(Mbtn) == LOW) {
+    // Move: all 4 wheel LEDs ON
+    digitalWrite(R1led, HIGH);
+    digitalWrite(L1led, HIGH);
+    digitalWrite(R2led, HIGH);
+    digitalWrite(L2led, HIGH);
+  }
+  else if (digitalRead(Lbtn) == LOW) {
+    // Turn Left: right-side LEDs ON (pivoting/steering left)
+    digitalWrite(R1led, HIGH);
+    digitalWrite(L1led, LOW);
+    digitalWrite(R2led, HIGH);
+    digitalWrite(L2led, LOW);
+  }
+  else if (digitalRead(Rbtn) == LOW) {
+    // Turn Right: left-side LEDs ON (pivoting/steering right)
+    digitalWrite(R1led, LOW);
+    digitalWrite(L1led, HIGH);
+    digitalWrite(R2led, LOW);
+    digitalWrite(L2led, HIGH);
+  }
+  // No 'else' override here: keeps the last command active until another button is pressed
+}
