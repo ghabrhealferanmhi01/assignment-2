@@ -1,1 +1,54 @@
+int R1led = 4;
+int L1led = 3;
+int R2led = 5;
+int L2led = 2;
 
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(R1led, OUTPUT);
+  pinMode(L1led, OUTPUT);
+  pinMode(R2led, OUTPUT);
+  pinMode(L2led, OUTPUT);
+
+  // Start with all LEDs OFF
+  digitalWrite(R1led, LOW);
+  digitalWrite(L1led, LOW);
+  digitalWrite(R2led, LOW);
+  digitalWrite(L2led, LOW);
+}
+
+void loop() {
+  if (Serial.available() > 0) {
+    char cmd = Serial.read();
+
+    if (cmd == 'S') {
+      // Stop: all LEDs OFF
+      digitalWrite(R1led, LOW);
+      digitalWrite(L1led, LOW);
+      digitalWrite(R2led, LOW);
+      digitalWrite(L2led, LOW);
+    }
+    else if (cmd == 'M') {
+      // Move: all 4 LEDs ON
+      digitalWrite(R1led, HIGH);
+      digitalWrite(L1led, HIGH);
+      digitalWrite(R2led, HIGH);
+      digitalWrite(L2led, HIGH);
+    }
+    else if (cmd == 'R') {
+      // Left pattern
+      digitalWrite(R1led, HIGH);
+      digitalWrite(L1led, LOW);
+      digitalWrite(R2led, HIGH);
+      digitalWrite(L2led, LOW);
+    }
+    else if (cmd == 'L') {
+      // Right pattern
+      digitalWrite(R1led, LOW);
+      digitalWrite(L1led, HIGH);
+      digitalWrite(R2led, LOW);
+      digitalWrite(L2led, HIGH);
+    }
+  }
+}
